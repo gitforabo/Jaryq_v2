@@ -1,0 +1,15 @@
+# Пример Caddyfile для HTTPS reverse-proxy перед Jaryq v2 (127.0.0.1:8090)
+# Скопируйте этот файл в jaryq-v2/Caddyfile и замените <SERVER_IP> на IP сервера (или укажите домен для Let's Encrypt).
+{
+	auto_https disable_redirects
+}
+
+https://localhost:8443, https://127.0.0.1:8443, https://<SERVER_IP>:8443 {
+	tls internal
+	encode gzip zstd
+
+	reverse_proxy 127.0.0.1:8090 {
+		header_up Host {host}
+		header_up X-Real-IP {remote_host}
+	}
+}

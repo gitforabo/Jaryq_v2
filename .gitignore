@@ -1,0 +1,39 @@
+# Legacy systems (kept untouched on server, excluded from v2 repo)
+ENERGYDAEMON/
+jaryq/
+PROJECT_OVERVIEW.md
+SOAP_IRemoteEnergy.md
+
+# Secrets & local environment
+.env
+*.env
+!*.env.example
+jaryq-v2/Caddyfile
+
+# Python virtualenvs & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Node / Frontend build artifacts
+node_modules/
+jaryq-v2/frontend/dist/
+*.tsbuildinfo
+
+# Uploaded files & runtime logs
+jaryq-v2/uploads/*
+!jaryq-v2/uploads/.gitkeep
+jaryq-v2/logs/
+jaryq-v2/backups/
+jaryq-v2/caddy/
+*.log
+
+# OS / IDE metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
