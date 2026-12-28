@@ -22,7 +22,6 @@ WATCHDOG_COOLDOWN_MIN = 60
 # Порог полного отсутствия новых данных в MeasuresCurrent (мин), при котором считаем опрос зависшим
 WATCHDOG_STALE_TELEMETRY_MIN = 25
 # Профилактический перезапуск днём (в окне 12:30..14:30 при выключенном освещении):
-PREVENTIVE_MAX_UPTIME_HOURS = 120.0  # 5 суток
 PREVENTIVE_MAX_ISS_LOG_GB = 3.0      # задолго до 32-битного лимита 4.29 ГБ
 OLD_LOG_RETENTION_DAYS = 14
 
@@ -399,15 +398,9 @@ class MccWatchdogService:
                         svc_st = await asyncio.to_thread(get_mcc_services_status_sync)
                     except Exception:
                         return None
-                    up_h = svc_st.get("max_uptime_hours", 0.0)
                     log_gb = svc_st.get("iss_log_size_gb", 0.0)
-                    prev_reason: Optional[str] = None
                     if log_gb >= PREVENTIVE_MAX_ISS_LOG_GB:
                         prev_reason = f"размер лога ISS достиг {log_gb} ГБ (профилактика лимита 4 ГБ)"
-                    elif up_h >= PREVENTIVE_MAX_UPTIME_HOURS:
-                        prev_reason = f"аптайм служб достиг {up_h} ч (~{round(up_h / 24, 1)} сут.)"
-
-                    if prev_reason:
                         await self.restart_all(clean_old_logs=True)
                         return f"Профилактический дневной перезапуск: {prev_reason}"
 

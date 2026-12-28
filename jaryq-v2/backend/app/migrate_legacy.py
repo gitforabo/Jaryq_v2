@@ -156,7 +156,7 @@ def init_schema_and_seed(import_legacy: bool = True):
             ("last_sync_at", "", "Время последней синхронизации телеметрии"),
             ("last_sync_error", "", "Последняя ошибка синхронизации"),
             ("mcc_watchdog_enabled", "true", "Авто-перезапуск служб MCC Energy 6 при зависании опроса (Watchdog)"),
-            ("mcc_preventive_restart_enabled", "true", "Профилактический дневной перезапуск служб MCC раз в 5 суток / при ISS.log > 3 ГБ"),
+            ("mcc_preventive_restart_enabled", "true", "Профилактический дневной перезапуск служб MCC при ISS.log >= 3 ГБ"),
             ("mcc_last_restart_at", "", "Время последнего перезапуска служб MCC Energy 6"),
             ("mcc_last_restart_reason", "", "Причина последнего перезапуска служб MCC Energy 6"),
         ]
